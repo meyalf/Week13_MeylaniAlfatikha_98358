@@ -1,43 +1,15 @@
-import { useState } from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
-import Counter from './Counter';
-import Profile from './Profile';
+import { StyleSheet, View } from 'react-native';
+import { Provider } from 'react-redux';
+import { store } from './store';
+import Counter from './counter';
 
 export default function App() {
-  const [count, setCount] = useState(0);
-  const [inputNama, setInputNama] = useState('');
-  const [displayNama, setDisplayNama] = useState('Anonymous');
-  const [displayUmur, setDisplayUmur] = useState(0);
-
-  const handleIncrement = () => {
-    setCount(count + 1);
-  };
-
-  const handleDecrement = () => {
-    setCount(count - 1);
-  };
-
-  const handlePassValue = () => {
-    setDisplayNama(inputNama !== '' ? inputNama : 'Anonymous');
-    setDisplayUmur(count);
-  };
-
   return (
-    <View style={styles.container}>
-      <Profile nama={displayNama} umur={displayUmur} />
-      <Counter
-        value={count}
-        handleDecrement={handleDecrement}
-        handleIncrement={handleIncrement}
-        handlePassValue={handlePassValue}
-      />
-      <TextInput
-        style={styles.input}
-        placeholder="Input your name here"
-        value={inputNama}
-        onChangeText={(text) => setInputNama(text)}
-      />
-    </View>
+    <Provider store={store}>
+      <View style={styles.container}>
+        <Counter />
+      </View>
+    </Provider>
   );
 }
 
@@ -47,12 +19,5 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  input: {
-    borderWidth: 1,
-    borderColor: '#ccc',
-    padding: 8,
-    width: 200,
-    marginTop: 10,
   },
 });
